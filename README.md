@@ -29,6 +29,7 @@ Starting with v3, blowfish-tools versioning follows the major version of the [Bl
 - Configure list pages
 - Configure taxonomy pages
 - Configure term pages
+- Configure analytics, site verification and support widgets (Buy Me a Coffee, Ko-fi)
 - Generate empty site sections
 - Generate empty articles
 - Run a local server with Blowfish

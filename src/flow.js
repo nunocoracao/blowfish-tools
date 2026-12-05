@@ -1576,6 +1576,20 @@ var options = [
     }
   },
   {
+    text: 'Configure Ko-fi',
+    blowfishIsInstalled: true,
+    action: async () => {
+
+      var tempList = []
+      for (var i in configOptions) {
+        if (configOptions[i].parent === "kofi" || configOptions[i].method === 'exit')
+          tempList.push(configOptions[i])
+      }
+
+      flow.enterConfigMode(tempList);
+    }
+  },
+  {
     text: 'Configure site verification',
     blowfishIsInstalled: true,
     action: async () => {

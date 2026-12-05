@@ -592,6 +592,14 @@
     "description": "Makes the background image in the background article heroStyle blur with the scroll"
   },
   {
+    "text": "Select background blur style in articles",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "article",
+    "key": "layoutBackgroundBlurStyle",
+    "description": "Blur style for the background heroStyle: fade (default, v3 behaviour) fades the hero out on scroll, classic restores the pre-v3 persistent blurred backdrop."
+  },
+  {
     "text": "Add space between the header and the body in articles",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -832,6 +840,14 @@
     "description": "Makes the background image in the background list heroStyle blur with the scroll"
   },
   {
+    "text": "Select background blur style in lists",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "list",
+    "key": "layoutBackgroundBlurStyle",
+    "description": "Blur style for the background heroStyle: fade (default, v3 behaviour) fades the hero out on scroll, classic restores the pre-v3 persistent blurred backdrop."
+  },
+  {
     "text": "Add space between the header and the body in lists",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -944,6 +960,30 @@
     "description": "Style to display the hero image, valid options are: basic, big, background, thumbAndBackground."
   },
   {
+    "text": "Blur background image in taxonomy pages with scroll",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "taxonomy",
+    "key": "layoutBackgroundBlur",
+    "description": "Makes the background image in the background taxonomy heroStyle blur with the scroll"
+  },
+  {
+    "text": "Select background blur style in taxonomy pages",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "taxonomy",
+    "key": "layoutBackgroundBlurStyle",
+    "description": "Blur style for the background heroStyle: fade (default, v3 behaviour) fades the hero out on scroll, classic restores the pre-v3 persistent blurred backdrop."
+  },
+  {
+    "text": "Add space between the header and the body in taxonomy pages",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "taxonomy",
+    "key": "layoutBackgroundHeaderSpace",
+    "description": "Add space between the header and the body."
+  },
+  {
     "text": "Show/Hide breadcrumbs in taxonomy pages",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -998,6 +1038,30 @@
     "parent": "term",
     "key": "heroStyle",
     "description": "Style to display the hero image, valid options are: basic, big, background, thumbAndBackground."
+  },
+  {
+    "text": "Blur background image in terms with scroll",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "term",
+    "key": "layoutBackgroundBlur",
+    "description": "Makes the background image in the background term heroStyle blur with the scroll"
+  },
+  {
+    "text": "Select background blur style in terms",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "term",
+    "key": "layoutBackgroundBlurStyle",
+    "description": "Blur style for the background heroStyle: fade (default, v3 behaviour) fades the hero out on scroll, classic restores the pre-v3 persistent blurred backdrop."
+  },
+  {
+    "text": "Add space between the header and the body in terms",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "term",
+    "key": "layoutBackgroundHeaderSpace",
+    "description": "Add space between the header and the body."
   },
   {
     "text": "Show/Hide breadcrumbs in terms",
@@ -1208,6 +1272,14 @@
     "description": "Enable Umami event tracking (true or false)."
   },
   {
+    "text": "Umami Analytics Script Integrity",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "umamiAnalytics",
+    "key": "integrity",
+    "description": "Subresource Integrity hash for the Umami script (e.g. sha384-...). Adds integrity and crossorigin attributes to the tracker tag."
+  },
+  {
     "text": "Seline Analytics Token",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -1262,6 +1334,46 @@
     "parent": "buymeacoffee",
     "key": "globalWidgetPosition",
     "description": "Position of the Buy Me a Coffee widget."
+  },
+  {
+    "text": "Ko-fi Identifier",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "kofi",
+    "key": "identifier",
+    "description": "Your Ko-fi account identifier. The widget only renders when this is set."
+  },
+  {
+    "text": "Ko-fi Global Widget",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "kofi",
+    "key": "globalWidget",
+    "description": "Enable the global Ko-fi widget (true or false)."
+  },
+  {
+    "text": "Ko-fi Widget Text",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "kofi",
+    "key": "globalWidgetText",
+    "description": "Label for the Ko-fi widget. Leave empty to use the localized default."
+  },
+  {
+    "text": "Ko-fi Widget Background Color",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "kofi",
+    "key": "globalWidgetBackgroundColor",
+    "description": "Background color for the Ko-fi widget (hex format, e.g., #00B9FE)."
+  },
+  {
+    "text": "Ko-fi Widget Text Color",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "kofi",
+    "key": "globalWidgetTextColor",
+    "description": "Text color for the Ko-fi widget (hex format, e.g., #FFFFFF)."
   },
   {
     "text": "Google Site Verification",
