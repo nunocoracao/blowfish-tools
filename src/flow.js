@@ -1386,9 +1386,12 @@ var options = [
     blowfishIsInstalled: true,
     action: async () => {
 
+      // Small sections without a menu of their own are listed here too
+      const siteSections = [null, 'seo', 'katex', 'release', 'search'];
+
       var tempList = []
       for (var i in configOptions) {
-        if (configOptions[i].parent === null || configOptions[i].method === 'exit') {
+        if (siteSections.includes(configOptions[i].parent) || configOptions[i].method === 'exit') {
           tempList.push(configOptions[i])
         }
       }
