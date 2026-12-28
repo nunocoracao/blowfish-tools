@@ -168,6 +168,14 @@
     "description": "Whether site search is enabled (true or false)."
   },
   {
+    "text": "Enable/Disable Hugo's built-in search",
+    "method": "configLoop",
+    "file": "./config/_default/hugo.toml",
+    "parent": "search",
+    "key": "enable",
+    "description": "Use Hugo's own search index in the search dialog instead of Fuse (true or false). Suits large sites. Requires enableSearch and Hugo 0.173 or later, and is still experimental in Hugo."
+  },
+  {
     "text": "Enable/Disable code copy",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -198,6 +206,14 @@
     "parent": null,
     "key": "replyByEmail",
     "description": "Show a reply by email link in articles (true or false)."
+  },
+  {
+    "text": "Require consent for analytics",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": null,
+    "key": "requireConsent",
+    "description": "Hold back analytics and Firebase until the reader agrees, i.e. until window.blowfishConsent.grant() is called (true or false)."
   },
   {
     "text": "Configure default background image",
@@ -280,6 +296,14 @@
     "description": "Disable image optimization specifically for markdown content (true or false)."
   },
   {
+    "text": "Enable/Disable WebP images",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": null,
+    "key": "enableWebP",
+    "description": "Convert resized images to WebP (true or false). Defaults to true; set to false to keep their original format."
+  },
+  {
     "text": "Disable text in header",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -320,6 +344,30 @@
     "description": "CSS object-position value for images (e.g., 'center', 'top')."
   },
   {
+    "text": "Image fit",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": null,
+    "key": "imageFit",
+    "description": "How hero images fill their box. Valid values are cover (crops the image to fill it) or contain (shows the whole image)."
+  },
+  {
+    "text": "Thumbnail image position",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": null,
+    "key": "imagePositionFeature",
+    "description": "Same as imagePosition, for thumbnails in lists and cards (e.g., \"50% 50%\")."
+  },
+  {
+    "text": "Thumbnail image fit",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": null,
+    "key": "imageFitFeature",
+    "description": "Same as imageFit, for thumbnails in lists and cards. Valid values are cover or contain."
+  },
+  {
     "text": "Show global views",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -350,6 +398,46 @@
     "parent": null,
     "key": "fingerprintAlgorithm",
     "description": "Hash algorithm for CSS/JS cache busting. Default is sha512."
+  },
+  {
+    "text": "Inline CSS",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": null,
+    "key": "inlineCSS",
+    "description": "Inline the stylesheet in the page head instead of linking it (true or false). Removes a render-blocking request, but makes every page bigger."
+  },
+  {
+    "text": "Disable site title suffix in page titles",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "seo",
+    "key": "disableTitleSuffix",
+    "description": "Remove the \" · Site Title\" suffix from the HTML title of non-home pages (true or false)."
+  },
+  {
+    "text": "Enable single-dollar inline math",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "katex",
+    "key": "enableSingleDollar",
+    "description": "Allow inline KaTeX math written as $x$ (true or false). Also needs a $ delimiter in markup.toml."
+  },
+  {
+    "text": "Look up latest release version",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "release",
+    "key": "lookup",
+    "description": "Resolve version=\"latest\" on the button shortcode at build time via the API of its repo (true or false). Defaults to true; set to false for offline builds."
+  },
+  {
+    "text": "Fallback release version",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "release",
+    "key": "version",
+    "description": "Version shown by version=\"latest\" on the button shortcode when the lookup returns nothing or is disabled (e.g., v1.0.0)."
   },
   {
     "text": "Gitea default server",
@@ -429,7 +517,7 @@
     "file": "./config/_default/params.toml",
     "parent": "homepage",
     "key": "layout",
-    "description": "The layout of the homepage. Valid values are page, profile, hero, card, background, landing, or custom. When set to custom, you must provide your own layout by creating a /layouts/partials/home/custom.html file."
+    "description": "The layout of the homepage. Valid values are page, profile, hero, card, background, landing, editorial, or custom. When set to custom, you must provide your own layout by creating a /layouts/partials/home/custom.html file."
   },
   {
     "text": "Enable/Disable homepage layout switcher",
@@ -454,6 +542,14 @@
     "parent": "homepage",
     "key": "showRecent",
     "description": "Whether or not to display the recent articles list on the homepage."
+  },
+  {
+    "text": "Show/Hide recent articles heading",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "homepage",
+    "key": "showRecentTitle",
+    "description": "Show the heading above the recent articles (true or false). Defaults to true; when off, screen readers still announce it."
   },
   {
     "text": "Configure recent articles list size",
@@ -496,6 +592,14 @@
     "description": "Enhance the width of the recent articles card gallery to take the full width available."
   },
   {
+    "text": "Enable/Disable magazine view for recent articles",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "homepage",
+    "key": "magazineView",
+    "description": "Show a large lead article followed by a grid of cards (true or false). Takes precedence over cardView, and years are not grouped."
+  },
+  {
     "text": "Enable/Disable blur effect for background image",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -510,6 +614,22 @@
     "parent": "homepage",
     "key": "disableHeroImageFilter",
     "description": "Remove the filter overlay from hero images on the homepage (true or false)."
+  },
+  {
+    "text": "Select content width in articles",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "article",
+    "key": "contentWidth",
+    "description": "Width of the article text. Valid values are prose (comfortable reading width), wide, or full."
+  },
+  {
+    "text": "Select content alignment in articles",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "article",
+    "key": "contentAlign",
+    "description": "Position of the article text on pages without a table of contents. Valid values are center or start."
   },
   {
     "text": "Show/Hide date in articles",
@@ -872,6 +992,14 @@
     "description": "Whether or not article summaries are displayed on list pages. If a summary is not provided in the front matter, one will be auto generated using the summaryLength parameter in the site configuration."
   },
   {
+    "text": "Show/hide descriptions in list pages",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "list",
+    "key": "showDescription",
+    "description": "Show the article description instead of the summary (true or false). Articles without one fall back to the summary when showSummary is on."
+  },
+  {
     "text": "Show/Hide views in lists",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -926,6 +1054,22 @@
     "parent": "list",
     "key": "cardViewScreenWidth",
     "description": "Enhance the width of card galleries in lists to take the full width available."
+  },
+  {
+    "text": "Enable/Disable magazine view in lists",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "list",
+    "key": "magazineView",
+    "description": "Show a large lead article followed by a grid of cards (true or false). Takes precedence over cardView, and years are not grouped."
+  },
+  {
+    "text": "Include articles of nested sections in lists",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "list",
+    "key": "includeSubsections",
+    "description": "List the articles of all nested sections, newest first, instead of the sections themselves (true or false)."
   },
   {
     "text": "Enable/disable constrainting item width to prose size in lists",
@@ -1024,6 +1168,22 @@
     "description": "Display lists as a gallery of cards."
   },
   {
+    "text": "Show/Hide latest articles in taxonomy pages",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "taxonomy",
+    "key": "showArticles",
+    "description": "Show each term with its three latest articles (true or false)."
+  },
+  {
+    "text": "Order taxonomy terms by number of articles",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "taxonomy",
+    "key": "orderByCount",
+    "description": "Order terms by number of articles instead of by name (true or false)."
+  },
+  {
     "text": "Show/hide hero image in terms",
     "method": "configLoop",
     "file": "./config/_default/params.toml",
@@ -1118,6 +1278,14 @@
     "parent": "term",
     "key": "cardViewScreenWidth",
     "description": "Enhance the width of card galleries in lists to take the full width available."
+  },
+  {
+    "text": "Enable/Disable magazine view for terms",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "term",
+    "key": "magazineView",
+    "description": "Show a large lead article followed by a grid of cards (true or false). Takes precedence over cardView, and years are not grouped."
   },
   {
     "text": "Enable/Disable language redirect",
@@ -1278,6 +1446,14 @@
     "parent": "umamiAnalytics",
     "key": "integrity",
     "description": "Subresource Integrity hash for the Umami script (e.g. sha384-...). Adds integrity and crossorigin attributes to the tracker tag."
+  },
+  {
+    "text": "Umami Analytics Before Send Function",
+    "method": "configLoop",
+    "file": "./config/_default/params.toml",
+    "parent": "umamiAnalytics",
+    "key": "beforeSend",
+    "description": "Name of a global JavaScript function Umami calls before sending data, to change or drop it. Requires Umami 2.18 or later."
   },
   {
     "text": "Seline Analytics Token",
